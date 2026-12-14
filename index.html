@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080510">
+  <title>CHEETAS MUSIC AI</title>
+
+  <style>
+  html {
+    scroll-behavior: smooth;
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080510;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px;
+}
+    
+.logo {
+    font-family: 'Cinzel', serif;
+    color: #d8b4fe;
+    font-size: clamp(20px, 6vw, 32px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: left;
+    text-shadow:
+        0 0 8px #9333ea,
+        0 0 20px #7e22ce,
+        0 0 35px #6b21a8;
+    white-space: nowrap;
+}
+    
+
+    .menu {
+    width: auto;
+    margin: 0;
+    padding: 5px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: #c084fc;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    main {
+      max-width: 600px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #c084fc;
+    }
+
+    .hero p {
+      color: #a99ab8;
+      line-height: 1.7;
+    }
+
+    .studio {
+      background: #130c1e;
+      border: 1px solid #44235f;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .studio h2 {
+      font-size: 21px;
+      margin-bottom: 20px;
+      color: #d8b4fe;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 9px;
+      color: #d8b4fe;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: #090612;
+      border: 1px solid #38234b;
+      border-radius: 10px;
+      padding: 14px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .studio button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px;
+    background: linear-gradient(135deg, #9333ea, #6b21a8);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .feature {
+      background: #130c1e;
+      border: 1px solid #29163e;
+      border-radius: 12px;
+      padding: 17px 10px;
+      text-align: center;
+      color: #d8b4fe;
+    }
+
+    .feature p {
+      color: #a99ab8;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      color: #766582;
+      font-size: 12px;
+    }
+   .menu-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    max-width: 80%;
+    height: 100vh;
+    padding: 90px 18px 20px;
+    background: #130c1e;
+    border-right: 1px solid #6b21a8;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.menu-panel.open {
+    transform: translateX(0);
+}
+
+.menu-panel a {
+    color: #d8b4fe;
+    text-decoration: none;
+    padding: 16px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.menu-panel a:hover {
+    background: #29163e;
+}
+.sidebar-title {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #d8b4fe;
+    text-shadow: 0 0 12px #9333ea;
+}
+
+.sidebar-title span {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #c084fc;
+}
+.sidebar-close {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #6b21a8;
+    border-radius: 50%;
+    color: #d8b4fe;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+#library,
+#explore,
+#settings {
+    display: none;
+}
+.explore-intro {
+    color: #a99ab8;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.explore-heading {
+    color: #d8b4fe;
+    font-size: 18px;
+    margin: 25px 0 15px;
+}
+
+.genre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.genre-card {
+    width: 100%;
+    background: linear-gradient(135deg, #211033, #130c1e);
+    border: 1px solid #6b21a8;
+    border-radius: 12px;
+    padding: 18px 10px;
+    color: #e9d5ff;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s ease;
+}
+
+.genre-card:hover {
+    background: #382052;
+    border-color: #c084fc;
+    transform: translateY(-3px);
+}
+
+.collection-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #0d0716;
+    border: 1px solid #38234b;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.collection-card > span {
+    font-size: 30px;
+}
+
+.collection-card h3 {
+    color: #e9d5ff;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.collection-card p {
+    color: #a99ab8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.library-intro {
+    color: #a99ab8;
+    font-size: 14px;
+    margin: 12px 0 25px;
+}
+
+.empty-library {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(145deg, #160d22, #0b0711);
+    border: 1px dashed #6b21a8;
+    border-radius: 16px;
+}
+
+.empty-library span {
+    font-size: 45px;
+}
+
+.empty-library h3 {
+    color: #e9d5ff;
+    margin: 15px 0 8px;
+}
+
+.empty-library p {
+    color: #a99ab8;
+    font-size: 13px;
+}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const SUPABASE_URL = "https://nuqiskpyolpafrpemyjf.supabase.co";
+const SUPABASE_KEY = "1c776d806b5adc8792432dec60f9a5af";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+</script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo">CHEETAS MUSIC AI</div>
+    <button class="menu" type="button" id="menuButton" aria-label="Open menu">
+    ☰
+</button>
+  </header>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<nav class="menu-panel" id="menuPanel">
+
+    <div class="sidebar-title">
+        CHEETAS
+        <span>MUSIC AI</span>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" type="button">×</button>
+
+    <a href="#studio">🎵 Music Studio</a>
+    <a href="#library">🎧 My Music Library</a>
+    <a href="#explore">🔥 Explore Music</a>
+    <a href="#settings">⚙️ Settings</a>
+
+</nav>
+  <main>
+
+    <section class="hero">
+      <h1>MAKE MUSIC <span>WITH AI</span></h1>
+      <p>Your imagination. Your lyrics. Your music.<br>
+      Create something extraordinary.</p>
+    </section>
+
+    <section class="studio" id="studio">
+      <h2>🎵 Music Studio</h2>
+
+      <label>Song Title</label>
+      <input type="text" placeholder="Enter your song title">
+
+      <label>Music Genre</label>
+<select id="genre">
+    <option value="Afrobeats">Afrobeats</option>
+    <option value="Hip-Hop">Hip-Hop</option>
+    <option value="Comedy Rap">Comedy Rap</option>
+    <option value="Trap">Trap</option>
+    <option value="R&B">R&B</option>
+    <option value="Pop">Pop</option>
+    <option value="Gospel">Gospel</option>
+    <option value="Amapiano">Amapiano</option>
+</select>
+
+      <label>Write Your Lyrics</label>
+      <textarea id="songLyrics" placeholder="Write your song lyrics here..."></textarea>
+
+      <label>Vocal Type</label>
+      <select id="vocalType">
+    <option>Male Voice</option>
+    <option>Female Voice</option>
+    <option>Duet</option>
+</select>
+
+      <button type="button" id="generateSongBtn">
+    🎤 GENERATE MY SONG
+</button>
+
+<section class="studio" id="library">
+    <h2>🎧 My Music Library</h2>
+
+    <p class="library-intro">
+        Your music collection. Every creation in one place.
+    </p>
+
+    <div id="musicLibrary">
+        <div class="empty-library">
+            <span>🎵</span>
+            <h3>Your library is waiting</h3>
+            <p>Your generated songs will appear here.</p>
+        </div>
+    </div>
+</section>
+
+
+    
+<section class="studio" id="explore">
+    <h2>🔥 Explore Music</h2>
+
+    <p class="explore-intro">
+        Discover new sounds, explore genres and find your next inspiration.
+    </p>
+
+    <h3 class="explore-heading">🎧 Browse Genres</h3>
+
+    <div class="genre-grid">
+        <button class="genre-card" type="button" data-genre="Afrobeats">🌍 Afrobeats</button>
+<button class="genre-card" type="button" data-genre="Hip-Hop">🎤 Hip-Hop</button>
+<button class="genre-card" type="button" data-genre="R&B">💜 R&B</button>
+<button class="genre-card" type="button" data-genre="Trap">⚡ Trap</button>
+<button class="genre-card" type="button" data-genre="Pop">🎸 Pop</button>
+<button class="genre-card" type="button" data-genre="Gospel">🙏 Gospel</button>
+<button class="genre-card" type="button" data-genre="Comedy Rap">😂 Comedy Rap</button>
+<button class="genre-card" type="button" data-genre="Amapiano">🎹 Amapiano</button>
+    </div>
+
+    <h3 class="explore-heading">✨ Featured Collections</h3>
+
+    <button class="collection-card" type="button" data-genre="Afrobeats">
+    <span>🔥</span>
+    <div>
+        <h3>Afrobeats Vibes</h3>
+        <p>Fresh African sounds and rhythms.</p>
+    </div>
+</button>
+
+   <button class="collection-card" type="button" data-genre="Hip-Hop">
+    <span>🎤</span>
+    <div>
+        <h3>Rap & Hip-Hop</h3>
+        <p>Bars, flows and unforgettable punchlines.</p>
+    </div>
+</button>
+
+    <button class="collection-card" type="button" data-genre="R&B">
+    <span>💜</span>
+    <div>
+        <h3>Smooth R&B</h3>
+        <p>Melodies for every mood.</p>
+    </div>
+</button>
+</section>
+    
+
+<section class="studio" id="settings">
+    <h2>⚙️ Settings</h2>
+    <p style="color:#a99ab8;">
+        Customize your CHEETAS MUSIC AI experience.
+    </p>
+</section>
+
+      <section class="features">
+      <div class="feature">
+        🎤 AI VOCALS
+        <p>AI singing voices</p>
+      </div>
+
+      <div class="feature">
+        🎹 AI MUSIC
+        <p>Create original beats</p>
+      </div>
+
+      <div class="feature">
+        ✍️ AI LYRICS
+        <p>Write amazing songs</p>
+      </div>
+
+      <div class="feature">
+        📥 MP3 DOWNLOAD
+        <p>Save your music</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 CHEETAS MUSIC AI · CREATE YOUR SOUND
+  </footer>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const menuButton = document.getElementById("menuButton");
+    const menuPanel = document.getElementById("menuPanel");
+    const sidebarClose = document.getElementById("sidebarClose");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    if (!menuButton || !menuPanel || !sidebarClose || !sidebarOverlay) {
+        return;
+    }
+
+    function closeMenu() {
+        menuPanel.classList.remove("open");
+        sidebarOverlay.classList.remove("active");
+    }
+
+    function toggleMenu() {
+        menuPanel.classList.toggle("open");
+        sidebarOverlay.classList.toggle("active");
+    }
+
+    menuButton.addEventListener("click", toggleMenu);
+    sidebarClose.addEventListener("click", closeMenu);
+    sidebarOverlay.addEventListener("click", closeMenu);
+
+    menuPanel.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const target = document.querySelector(link.getAttribute("href"));
+        const main = document.querySelector("main");
+
+        if (!target || !main) return;
+
+        const sections = main.children;
+
+        Array.from(sections).forEach(function(section) {
+            section.style.display = "none";
+        });
+
+        if (target.id === "studio") {
+            main.querySelector(".hero").style.display = "block";
+            target.style.display = "block";
+            main.querySelector(".features").style.display = "grid";
+        } else {
+            target.style.display = "block";
+        }
+
+        closeMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+});
+
+const genreCards = document.querySelectorAll(".genre-card");
+const collectionCards = document.querySelectorAll(".collection-card");
+
+collectionCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+        const selectedGenre = card.dataset.genre;
+        const genreInput = document.querySelector("#genre");
+
+        if (genreInput) {
+            genreInput.value = selectedGenre;
+        }
+
+        const main = document.querySelector("main");
+
+        Array.from(main.children).forEach(function(section) {
+            section.style.display = "none";
+        });
+
+        main.querySelector(".hero").style.display = "block";
+        document.querySelector("#studio").style.display = "block";
+        main.querySelector(".features").style.display = "grid";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+});
+
+genreCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+        const selectedGenre = card.dataset.genre;
+        const genreInput = document.querySelector("#genre");
+        const main = document.querySelector("main");
+
+        if (genreInput) {
+            genreInput.value = selectedGenre;
+        }
+
+        if (main) {
+            Array.from(main.children).forEach(function(section) {
+                section.style.display = "none";
+            });
+
+            main.querySelector(".hero").style.display = "block";
+            document.querySelector("#studio").style.display = "block";
+            main.querySelector(".features").style.display = "grid";
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+});
+
+});
+
+const generateButton = document.getElementById("generateSongBtn");
+
+generateButton.addEventListener("click", function() {
+    const lyrics = document.getElementById("songLyrics").value;
+    const vocal = document.getElementById("vocalType").value;
+    const genre = document.getElementById("genre").value;
+
+    if (!lyrics.trim()) {
+        alert("Please write your song lyrics first! 🎵");
+        return;
+    }
+
+    alert(
+        "Your song request is ready! 🎤\n\n" +
+        "Genre: " + genre + "\n" +
+        "Vocal: " + vocal + "\n\n" +
+        "Lyrics:\n" + lyrics
+    );
+});
+</script>
+<section id="accountSection" class="studio">
+    <h2>👑 CHEETAS ACCOUNT</h2>
+    <p>Sign in or create an account to save your music.</p>
+
+    <label>Email Address</label>
+    <input type="email" id="authEmail" placeholder="Enter your email">
+
+    <label>Password</label>
+    <input type="password" id="authPassword" placeholder="Create a password">
+
+    <button type="button" id="signUpBtn">CREATE ACCOUNT</button>
+    <button type="button" id="signInBtn">SIGN IN</button>
+
+    <p id="authMessage"></p>
+</section>
+<script>
+document.getElementById("signUpBtn").addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+        message.textContent = "Enter your email and password.";
+        return;
+    }
+
+    message.textContent = "Creating your account...";
+
+    const { error } = await supabaseClient.auth.signUp({
+        email,
+        password
+    });
+
+    message.textContent = error
+        ? error.message
+        : "Account created! Check your email for a confirmation link.";
+});
+
+document.getElementById("signInBtn").addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+        message.textContent = "Enter your email and password.";
+        return;
+    }
+
+    message.textContent = "Signing in...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    message.textContent = error
+        ? error.message
+        : "Welcome back! You are signed in.";
+});
+</script>
+</body>
+</html>
